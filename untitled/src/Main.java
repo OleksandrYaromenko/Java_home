@@ -1,6 +1,7 @@
 import Delivery.CourierDelivery;
 import Delivery.DeliveryGlobal;
 import Delivery.DroneDelivery;
+import HomeworkAbstrat.SimpleGreeter;
 
 
 public class Main {
@@ -14,5 +15,9 @@ public class Main {
         dd.delivery("Kate", "Sunset Blvd 7");
 
         System.out.println(cd.getName());
+        SimpleGreeter SG = new SimpleGreeter();
+
+
+
     }
 }
