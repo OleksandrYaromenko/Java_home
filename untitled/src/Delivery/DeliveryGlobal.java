@@ -1,5 +1,7 @@
 package Delivery;
 
+import NotFound.NotFoundException;
+
 public class DeliveryGlobal {
     public String recipientName;
     public String  address;
@@ -20,7 +22,13 @@ public class DeliveryGlobal {
         this.recipientName = recipientName;
     }
 
-    public void delivery(String recipientName,String address){
+    public void delivery(String recipientName,String address) {
+        if (recipientName == null || recipientName.isBlank()){
+            throw new NotFoundException("Name Client", "please write name");
+        }
+        if(address == null || address.isBlank()){
+            throw new NotFoundException("Address", ". please write address");
+        }
         System.out.println("Delivering package to " + recipientName+ " at " + address);
     }
 }
