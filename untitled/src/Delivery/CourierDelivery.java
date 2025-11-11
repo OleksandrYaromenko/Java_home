@@ -1,5 +1,7 @@
 package Delivery;
 
+import NotFound.CourierNotFoundException;
+
 public class CourierDelivery extends DeliveryGlobal {
     private String name;
 
@@ -17,6 +19,9 @@ public class CourierDelivery extends DeliveryGlobal {
 
     @Override
     public void delivery(String recipientName, String address) {
+        if(name == null || name.isBlank()){
+            throw new CourierNotFoundException("Courier not found!");
+        }
         super.delivery(recipientName, address);
         System.out.println("Courier" + name + "is delivery package to " + recipientName + " at " + address);
     }
